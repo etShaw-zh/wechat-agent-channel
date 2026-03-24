@@ -22,12 +22,13 @@ from .state import (
     save_account,
     save_app_config,
 )
+from .tls import urlopen_with_ca_fallback
 from .util import configure_stdio, now_utc_iso
 
 
 def fetch_json(url, *, headers=None, timeout_s=15):
     request = urllib.request.Request(url=url, method="GET", headers=headers or {})
-    with urllib.request.urlopen(request, timeout=timeout_s) as response:
+    with urlopen_with_ca_fallback(request, timeout_s=timeout_s) as response:
         return json.loads(response.read().decode("utf-8"))
 
 

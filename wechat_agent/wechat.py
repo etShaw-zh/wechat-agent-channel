@@ -8,6 +8,7 @@ import urllib.request
 
 from .constants import CHANNEL_VERSION, LONG_POLL_TIMEOUT_MS, MEDIA_CLI_TIMEOUT_MS, PROJECT_DIR
 from .state import load_account
+from .tls import urlopen_with_ca_fallback
 from .util import random_wechat_uin
 
 
@@ -64,7 +65,7 @@ class WechatClient:
             headers=self._build_headers(body, wechat_uin=wechat_uin),
         )
         try:
-            with urllib.request.urlopen(request, timeout=timeout_s) as response:
+            with urlopen_with_ca_fallback(request, timeout_s=timeout_s) as response:
                 raw = response.read().decode("utf-8")
                 try:
                     return json.loads(raw)
